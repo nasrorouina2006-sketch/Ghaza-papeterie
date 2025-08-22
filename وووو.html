@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📚 وراقة غزة</title>
+<style>
+  body { font-family: Arial, sans-serif; direction: rtl; margin: 20px; background: #f8f8f8; }
+  h2, h3 { color: #333; }
+  .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; margin-top: 20px; }
+  .product { background: #fff; padding: 15px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); text-align: center; transition: transform 0.2s, box-shadow 0.2s; }
+  .product:hover { transform: translateY(-5px); box-shadow: 0 6px 12px rgba(0,0,0,0.2); }
+  .product img { width: 100px; height: 100px; object-fit: contain; margin-bottom: 10px; }
+  .price { font-weight: bold; margin: 10px 0; }
+  .qty-input { width: 60px; padding: 5px; margin: 5px 0; }
+  button { padding: 8px 12px; background: #28a745; color: #fff; border: none; border-radius: 5px; cursor: pointer; }
+  button:hover { background: #218838; }
+  #cart { background: #fff; padding: 15px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); margin-top: 30px; }
+  ul { text-align: right; padding-left: 20px; margin: 5px 0; }
+  footer { text-align: center; margin-top: 30px; color: #666; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<h2>📚 وراقة غزة</h2>
+
+<h3>📝 كراريس</h3>
+<div class="products-grid">
+  <div class="product">
+    <h4>كراريس</h4>
+    <p>دفاتر مدرسية عالية الجودة</p>
+    <div class="price">ابتداءً من: 50 دج</div>
+    <select id="notebooks-options">
+      <option value="300">288 صفحة - 300 دج</option>
+      <option value="340">288 صفحة بدون نابض - 340 دج</option>
+      <option value="200">192 صفحة - 200 دج</option>
+      <option value="240">192 صفحة بدون نابض - 240 دج</option>
+      <option value="80">120 صفحة - 80 دج</option>
+      <option value="70">96 صفحة - 70 دج</option>
+      <option value="55">48 صفحة - 55 دج</option>
+      <option value="50">32 صفحة - 50 دج</option>
+      <option value="60">64 صفحة - 60 دج</option>
+      <option value="65">أعمال تطبيقية صغير 64 صفحة - 65 دج</option>
+      <option value="120">أعمال تطبيقية كبير 64 صفحة - 120 دج</option>
+      <option value="180">أعمال تطبيقية كبير 80 صفحة - 180 دج</option>
+      <option value="340">ريجيستر 200 - 340 دج</option>
+      <option value="520">ريجيستر 300 - 520 دج</option>
+    </select><br>
+    <input type="number" id="notebooks-qty" class="qty-input" min="1" value="1">
+    <button onclick="addToCart('كراريس','notebooks-options','notebooks-qty')">➕ أضف إلى السلة</button>
+  </div>
+</div>
+
+<h3>🖊️ الأقلام وإكسسوارات المدرسة</h3>
+<div class="products-grid">
+  <div class="product">
+    <img src="https://img.icons8.com/color/200/pen.png" alt="أقلام">
+    <h4>أقلام (سيالات)</h4>
+    <p>أقلام متنوعة للكتابة والرسم</p>
+    <div class="price">ابتداءً من: 10 دج</div>
+    <select id="pens-options">
+      <option value="30">قلم عادي أزرق - 30 دج</option>
+      <option value="30">قلم عادي أحمر - 30 دج</option>
+      <option value="30">قلم عادي أسود - 30 دج</option>
+      <option value="30">قلم عادي أخضر - 30 دج</option>
+      <option value="50">قلم شنايدر أزرق - 50 دج</option>
+      <option value="50">قلم شنايدر أحمر - 50 دج</option>
+      <option value="50">قلم شنايدر أسود - 50 دج</option>
+      <option value="50">قلم شنايدر أخضر - 50 دج</option>
+      <option value="70">أقلام ملونة 6 - 70 دج</option>
+      <option value="100">أقلام ملونة 12 - 100 دج</option>
+      <option value="120">أقلام اللباد 6 - 120 دج</option>
+      <option value="160">أقلام اللباد 12 - 160 دج</option>
+      <option value="10">أقلام رصاص - 10 دج</option>
+      <option value="100">قلم الماحي (فاسور) - 100 دج</option>
+    </select><br>
+    <input type="number" id="pens-qty" class="qty-input" min="1" value="1">
+    <button onclick="addToCart('أقلام','pens-options','pens-qty')">➕ أضف إلى السلة</button>
+  </div>
+
+  <div class="product">
+    <img src="https://img.icons8.com/color/200/school.png" alt="إكسسوارات المدرسة">
+    <h4>إكسسوارات المدرسة</h4>
+    <p>مستلزمات أساسية للمدرسة</p>
+    <div class="price">ابتداءً من: 20 دج</div>
+    <select id="accessories-options">
+      <option value="30">ممحاة - 30 دج</option>
+      <option value="30">لوحة طباشير - 30 دج</option>
+      <option value="200">لوحة قلم فانتر - 200 دج</option>
+      <option value="30">مبراة - 30 دج</option>
+      <option value="70">طباشير أبيض - 70 دج</option>
+      <option value="80">طباشير ملونة - 80 دج</option>
+      <option value="70">أوراق متحركة (كلاسور) - 70 دج</option>
+      <option value="70">أوراق بيضاء (كلاسور) - 70 دج</option>
+      <option value="30">ممحاة طباشير - 30 دج</option>
+      <option value="30">ممحاة لوحة فانتر - 30 دج</option>
+      <option value="240">ألوان ترابية - 240 دج</option>
+      <option value="30">شريط لاصق - 30 دج</option>
+      <option value="50">غراء شفاف - 50 دج</option>
+      <option value="70">مقص - 70 دج</option>
+      <option value="100">غراء أبيض - 100 دج</option>
+      <option value="100">عجين كبير - 100 دج</option>
+      <option value="30">عجين صغير - 30 دج</option>
+      <option value="20">مسطرة 20 سم - 20 دج</option>
+      <option value="50">مسطرة 20 سم غير قابلة للكسر - 50 دج</option>
+      <option value="30">مسطرة 30 سم - 30 دج</option>
+      <option value="60">مسطرة 30 سم غير قابلة للكسر - 60 دج</option>
+      <option value="140">كوس + منقلة + مسطرة غير قابلة للكسر - 140 دج</option>
+      <option value="25">كوس - 25 دج</option>
+      <option value="25">منقلة - 25 دج</option>
+      <option value="100">مدور - 100 دج</option>
+      <option value="40">خشيبات - 40 دج</option>
+      <option value="40">قريصات - 40 دج</option>
+      <option value="50">أوراق بيضاء - 50 دج</option>
+      <option value="60">أوراق ملونة - 60 دج</option>
+    </select><br>
+    <input type="number" id="accessories-qty" class="qty-input" min="1" value="1">
+    <button onclick="addToCart('إكسسوارات المدرسة','accessories-options','accessories-qty')">➕ أضف إلى السلة</button>
+  </div>
+</div>
+
+<div id="cart">
+  <h3>🛒 السلة</h3>
+  <p id="cart-items">لا توجد منتجات في السلة</p>
+  <p><strong>المجموع: <span id="total">0</span> دج</strong></p>
+  <button onclick="sendWhatsApp()">إرسال الطلب عبر واتساب</button>
+</div>
+
+<script>
+let cart = [];
+let total = 0;
+
+function addToCart(category, selectId, qtyId) {
+  const select = document.getElementById(selectId);
+  const qty = parseInt(document.getElementById(qtyId).value);
+  const name = select.options[select.selectedIndex].text.split(' - ')[0];
+  const price = parseInt(select.options[select.selectedIndex].value);
+
+  const existingItem = cart.find(i => i.name === name);
+  if(existingItem){
+    existingItem.qty += qty;
+  } else {
+    cart.push({name, price, qty});
+  }
+
+  updateTotal();
+  updateCart();
+}
+
+function updateTotal(){
+  total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+}
+
+function updateCart() {
+  const cartItems = document.getElementById('cart-items');
+  const totalEl = document.getElementById('total');
+  if(cart.length === 0) {
+    cartItems.innerHTML = 'لا توجد منتجات في السلة';
+  } else {
+    cartItems.innerHTML = cart.map(i => `${i.name} × ${i.qty} = ${i.price*i.qty} دج`).join('<br>');
+  }
+  totalEl.innerText = total;
+}
+
+function sendWhatsApp() {
+  if(cart.length === 0) {
+    alert('السلة فارغة!');
+    return;
+  }
+  const message = encodeURIComponent(
+    cart.map(i => `🔹 ${i.name} × ${i.qty} = ${i.price*i.qty} دج`).join('%0A') +
+    `%0A💰 المجموع: ${total} دج`
+  );
+  window.open(`https://wa.me/0541097991?text=${message}`, '_blank');
+}
+</script>
+
+<footer>
+  <p>© 2025 جميع الحقوق محفوظة - وراقة غزة | للتواصل: 0541097991</p>
+</footer>
+
+</body>
+</html>
